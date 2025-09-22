@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Chat with CareerBot{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <button class="menu-btn">☰</button>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search">
+                    <button>🔍</button>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-link active">
+                    <span class="nav-icon">💬</span> New chat
+                </a>
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">💎</span> Gems
+                </a>
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">📚</span> Storybook
+                </a>
+                 <a href="/counselors" class="nav-link">
+                    <span class="nav-icon">🧑‍💼</span> Counselors
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+    {% if 'user_id' in session %}
+    <a href="{{ url_for('logout') }}" class="nav-link">
+        <span class="nav-icon">🚪</span> Logout
+    </a>
+    {% endif %}
+    
+    <form action="{{ url_for('reset_account') }}" method="POST" onsubmit="return confirm('Are you sure? This will permanently delete your quiz results and all chat history.');">
+        <button type="submit" class="nav-link reset-btn">
+             <span class="nav-icon">🔄</span> Reset Account
+        </button>
+    </form>
+</div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="top-nav-left">
+                    <h1>CareerBot</h1>
+                    <span class="app-version">1.0 Flash ▼</span>
+                </div>
+                <div class="top-nav-right">
+                    <button class="top-nav-icon">📝</button>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/32/FFD700/000000?text=P" alt="User Avatar">
+                    </div>
+                </div>
+            </header>
+            <div class="content-area">
+                <div class="chat-container">
+    <div class="chat-header">
+        <div class="chat-header-text">
+             <h2>Welcome, {{ user_name }}!</h2>
+             <p>Ask me anything about your career.</p>
+        </div>
+        <button id="clear-history-btn" class="header-btn">Clear History</button>
+    </div>
+    <div class="chat-box" id="chat-box">
+        </div>
+    <form class="chat-input-form" id="chat-form">
+        <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off" required>
+        <button type="submit">Send</button>
+    </form>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+            </div>
+        </main>
+    </div>
+</body>
+</html>

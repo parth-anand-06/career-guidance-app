@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Quiz - Career Guidance</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <button class="menu-btn">☰</button>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search">
+                    <button>🔍</button>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/" class="nav-link">
+                    <span class="nav-icon">💬</span> New chat
+                </a>
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">💎</span> Gems
+                </a>
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">📚</span> Storybook
+                </a>
+                 <a href="/counselors" class="nav-link">
+                    <span class="nav-icon">🧑‍💼</span> Counselors
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+    {% if 'user_id' in session %}
+    <a href="{{ url_for('logout') }}" class="nav-link">
+        <span class="nav-icon">🚪</span> Logout
+    </a>
+    {% endif %}
+    
+    <form action="{{ url_for('reset_account') }}" method="POST" onsubmit="return confirm('Are you sure? This will permanently delete your quiz results and all chat history.');">
+        <button type="submit" class="nav-link reset-btn">
+             <span class="nav-icon">🔄</span> Reset Account
+        </button>
+    </form>
+</div>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="top-nav-left">
+                    <h1>CareerBot</h1>
+                    <span class="app-version">1.0 Flash ▼</span>
+                </div>
+                <div class="top-nav-right">
+                    <button class="top-nav-icon">📝</button>
+                    <div class="user-profile">
+                        <img src="https://via.placeholder.com/32/FFD700/000000?text=P" alt="User Avatar">
+                    </div>
+                </div>
+            </header>
+            <div class="content-area">
+                <<div class="quiz-container">
+    <form class="quiz-form" method="POST" action="{{ url_for('quiz') }}">
+        <h2>🎓 Stream Finder Quiz</h2>
+        <p>Answer these questions to get a personalized recommendation.</p>
+
+        <label for="q1">Q1. Which subject do you enjoy studying the most?</label>
+        <select name="q1" required>
+            <option value="Mathematics">Mathematics</option>
+            <option value="Science">Science (Physics, Chemistry, Biology)</option>
+            <option value="Social Studies">Social Studies (History, Civics, Geography)</option>
+            <option value="Languages">Languages (English, Hindi, etc.)</option>
+            <option value="Computers">Computers / Technical Skills</option>
+        </select>
+
+        <label for="q2">Q2. What kind of activities excite you the most?</label>
+        <select name="q2" required>
+            <option value="Solving puzzles">Solving puzzles, logical problems</option>
+            <option value="Experiments">Doing experiments, exploring nature</option>
+            <option value="Reading">Reading about history, culture, or politics</option>
+            <option value="Creative">Writing stories, painting, or performing arts</option>
+            <option value="Practical">Learning practical skills like coding or business</option>
+        </select>
+
+        <label for="q3">Q3. Which school project do you enjoy more?</label>
+        <select name="q3" required>
+            <option value="Building model">Building a working model / robot</option>
+            <option value="Science experiment">Preparing a science experiment</option>
+            <option value="Debating">Debating social issues / presenting history</option>
+            <option value="Art">Writing essays, poems, or making art</option>
+            <option value="Creating app">Creating an app or a business idea</option>
+        </select>
+
+        <label for="q4">Q4. Which career path attracts you the most?</label>
+        <select name="q4" required>
+            <option value="Engineer">Engineer / Data Scientist / Architect</option>
+            <option value="Doctor">Doctor / Biologist / Researcher</option>
+            <option value="Lawyer">Lawyer / Civil Services / Historian</option>
+            <option value="Journalist">Journalist / Author / Designer</option>
+            <option value="Entrepreneur">Entrepreneur / IT Professional</option>
+        </select>
+
+        <label for="q5">Q5. Which skills do you think you are naturally good at?</label>
+        <select name="q5" required>
+            <option value="Logical">Logical and analytical thinking</option>
+            <option value="Observing">Observing, researching, experimenting</option>
+            <option value="Understanding society">Understanding society, people, and culture</option>
+            <option value="Creativity">Creativity, communication, and expression</option>
+            <option value="Organizing">Organizing, leadership, and practical skills</option>
+        </select>
+
+        <label for="q6">Q6. What type of work environment do you imagine yourself in?</label>
+        <select name="q6" required>
+            <option value="Tech office">Office with technology and innovation</option>
+            <option value="Hospital/Lab">Hospital, lab, or research center</option>
+            <option value="Govt office">Courtroom, government office, or NGO</option>
+            <option value="Studio">Media house, studio, or art gallery</option>
+            <option value="Startup">Business setup, startup, or hotel industry</option>
+        </select>
+
+        <label for="q7">Q7. If you had to pick one, what would you prefer?</label>
+        <select name="q7" required>
+            <option value="Math equations">Solving math equations for hours</option>
+            <option value="Reading science">Reading about the human body / space / nature</option>
+            <option value="Discussing affairs">Discussing current affairs and history</option>
+            <option value="Writing/Designing">Writing a story or designing something</option>
+            <option value="Managing project">Running a project, selling a product, or managing a team</option>
+        </select>
+
+        <label for="q8">Q8. Which exam do you feel most confident about?</label>
+        <select name="q8" required>
+            <option value="Mathematics exam">Mathematics exam</option>
+            <option value="Science exam">Science exam</option>
+            <option value="Social Studies exam">Social Studies exam</option>
+            <option value="Art competition">Language / Art competition</option>
+            <option value="Practical test">Practical / Skill-based test</option>
+        </select>
+
+        <label for="q9">Q9. What motivates you the most?</label>
+        <select name="q9" required>
+            <option value="Finding solutions">Finding solutions to complex problems</option>
+            <option value="Helping people">Helping people with health / science</option>
+            <option value="Making changes">Understanding society and making changes</option>
+            <option value="Expressing ideas">Expressing ideas creatively</option>
+            <option value="Building something">Building something useful or running a business</option>
+        </select>
+
+        <label for="q10">Q10. If you had the chance to choose a dream subject for college, what would it be?</label>
+        <select name="q10" required>
+            <option value="Engineering">Engineering / Computer Science</option>
+            <option value="Medicine">Medicine / Biology / Pharmacy</option>
+            <option value="Political Science">Political Science / Law / Economics</option>
+            <option value="Journalism">Literature / Journalism / Fine Arts</option>
+            <option value="Business">Business / Management / Hotel Management / Design</option>
+        </select>
+        <label for="location">Q11. Please enter your city to find nearby colleges.</label>
+<input type="text" name="location" id="location" placeholder="e.g., Bengaluru, Mumbai, Delhi" required>
+
+        <button type="submit">Get My Recommendation</button>
+    </form>
+</div>
+
+            </div>
+        </main>
+    </div>
+</body>
+</html>

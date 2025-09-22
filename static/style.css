@@ -1,0 +1,470 @@
+/* General Body & Fonts - Dark Mode Defaults */
+body {
+    font-family: 'Google Sans', sans-serif; /* Using a cleaner font */
+    background-color: #0d0d0d; /* Dark background */
+    margin: 0;
+    color: #e0e0e0; /* Light text color */
+    display: flex; /* Ensure the body takes full height for the app wrapper */
+    min-height: 100vh;
+}
+
+a {
+    color: #8ab4f8; /* Light blue for links */
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+/* App Wrapper - Flexbox for main layout */
+.app-wrapper {
+    display: flex;
+    width: 100%;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 280px; /* Fixed width for sidebar */
+    background-color: #1f1f1f; /* Darker background for sidebar */
+    color: #e0e0e0;
+    padding: 1rem 0.8rem;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #333; /* Subtle separator */
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.menu-btn {
+    background: none;
+    border: none;
+    color: #e0e0e0;
+    font-size: 1.5rem;
+    margin-right: 1rem;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+.menu-btn:hover {
+    background-color: #333;
+}
+
+.search-bar {
+    display: flex;
+    flex-grow: 1;
+    background-color: #333;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.search-bar input {
+    flex-grow: 1;
+    border: none;
+    background: none;
+    padding: 0.7rem 1rem;
+    color: #e0e0e0;
+    outline: none;
+}
+.search-bar button {
+    background: none;
+    border: none;
+    color: #e0e0e0;
+    padding: 0.7rem;
+    cursor: pointer;
+    font-size: 1rem;
+}
+
+.sidebar-nav {
+    flex-grow: 1; /* Allows nav to take up available space */
+    margin-top: 1rem;
+}
+
+.sidebar-nav .nav-link, .sidebar-footer .nav-link {
+    display: flex;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 20px; /* Rounded corners for links */
+    color: #e0e0e0;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+.sidebar-nav .nav-link:hover, .sidebar-footer .nav-link:hover {
+    background-color: #333;
+}
+.sidebar-nav .nav-link.active {
+    background-color: #444; /* Highlight active link */
+    font-weight: 500;
+}
+
+.nav-icon {
+    margin-right: 0.8rem;
+    font-size: 1.2rem;
+    line-height: 1; /* Align icon vertically */
+}
+
+.sidebar-footer {
+    padding-top: 1rem;
+    border-top: 1px solid #333; /* Separator for footer links */
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1; /* Takes remaining width */
+    display: flex;
+    flex-direction: column;
+    background-color: #0d0d0d;
+}
+
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 2rem;
+    background-color: #1a1a1a; /* Slightly lighter than main background */
+    border-bottom: 1px solid #333;
+}
+
+.top-nav-left {
+    display: flex;
+    align-items: baseline; /* Align text baselines */
+}
+.top-nav-left h1 {
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin: 0;
+    color: #8ab4f8; /* Gemini blue */
+}
+.app-version {
+    font-size: 0.8rem;
+    color: #9aa0a6; /* Lighter grey for version */
+    margin-left: 0.8rem;
+}
+
+.top-nav-right {
+    display: flex;
+    align-items: center;
+}
+.top-nav-icon {
+    background: none;
+    border: none;
+    color: #e0e0e0;
+    font-size: 1.2rem;
+    padding: 0.6rem;
+    border-radius: 50%;
+    cursor: pointer;
+    margin-right: 0.8rem;
+    transition: background-color 0.2s;
+}
+.top-nav-icon:hover {
+    background-color: #333;
+}
+.user-profile img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid #ffd700; /* Gold border like in the example */
+}
+
+.content-area {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Center content vertically and horizontally */
+    align-items: center;
+    padding: 2rem;
+    overflow-y: auto; /* Allow scrolling for long content like the quiz */
+}
+
+/* Auth, Quiz, Counselors - Dark mode adaptation */
+.auth-container, .quiz-container, .counselor-container {
+    width: 100%;
+    max-width: 600px; /* Slightly wider for better content display */
+    padding: 0; /* Remove padding here as content-area handles it */
+}
+
+.auth-form, .quiz-form, .counselor-grid {
+    background-color: #1a1a1a; /* Darker panel background */
+    padding: 2.5rem;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); /* More prominent shadow */
+    color: #e0e0e0;
+}
+
+.auth-form h2 {
+    color: #e0e0e0; /* Light heading text */
+    text-align: center;
+}
+
+.auth-form input {
+    background-color: #333;
+    border: 1px solid #555;
+    color: #e0e0e0;
+    padding: 12px 15px;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.auth-form input::placeholder {
+    color: #9aa0a6;
+}
+
+.auth-form button {
+    background-color: #8ab4f8; /* Gemini blue for primary actions */
+    color: #1a1a1a; /* Dark text on light blue buttons */
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 1rem;
+}
+.auth-form button:hover, .contact-btn:hover {
+    background-color: #a6c7ff; /* Lighter blue on hover */
+}
+
+.auth-form p {
+    color: #9aa0a6;
+    text-align: center;
+}
+.auth-form a {
+    color: #8ab4f8;
+}
+
+/* --- UPDATED QUIZ STYLES START --- */
+.quiz-form h2 {
+    text-align: center;
+    font-weight: 500;
+    color: #e0e0e0;
+}
+.quiz-form p {
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+}
+
+/* This is the key fix for the layout */
+.quiz-form label {
+    display: block; /* Forces the label onto its own line */
+    margin-bottom: 0.75rem; /* Adds space between the question and the dropdown */
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.quiz-form select {
+    display: block; /* Ensures the dropdown is also on its own line */
+    width: 100%; /* Makes all dropdowns the same width */
+    box-sizing: border-box;
+    padding: 12px 15px;
+    margin-bottom: 2rem; /* Adds space between each full question */
+    border: 1px solid #555;
+    border-radius: 8px;
+    background-color: #333;
+    color: #e0e0e0;
+    font-size: 1rem;
+}
+
+.quiz-form button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 1rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #8ab4f8;
+    color: #1a1a1a;
+    font-weight: bold;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.quiz-form button:hover {
+    background-color: #a6c7ff;
+}
+/* --- UPDATED QUIZ STYLES END --- */
+
+
+/* Chat Interface */
+.chat-container {
+    width: 100%;
+    max-width: 900px; /* Wider chat box */
+    height: 70vh; /* Adjust height for top nav */
+    background-color: #1a1a1a;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-header {
+    background-color: #222;
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #333;
+    color: #e0e0e0;
+}
+.chat-header h2 {
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin: 0;
+}
+.chat-header p {
+    color: #9aa0a6;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.chat-box {
+    flex-grow: 1;
+    padding: 1.5rem;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-message {
+    max-width: 80%; /* Allow messages to be a bit wider */
+    padding: 10px 15px;
+    border-radius: 18px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    font-size: 0.95rem;
+}
+.user-message {
+    background-color: #8ab4f8; /* Gemini blue for user */
+    color: #1a1a1a; /* Dark text on blue */
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+}
+.bot-message {
+    background-color: #333; /* Darker grey for bot */
+    color: #e0e0e0;
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+}
+
+.chat-input-form {
+    display: flex;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    border-top: 1px solid #333;
+    background-color: #1f1f1f;
+}
+
+#user-input {
+    flex-grow: 1;
+    background-color: #3a3a3a; /* Dark input field */
+    border: none; /* Remove border */
+    border-radius: 24px; /* More rounded */
+    padding: 12px 20px;
+    font-size: 1rem;
+    color: #e0e0e0;
+    outline: none;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3); /* Inner shadow for depth */
+}
+#user-input::placeholder {
+    color: #9aa0a6;
+}
+#user-input:focus {
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3), 0 0 0 2px #8ab4f8; /* Focus highlight */
+}
+
+.chat-input-form button {
+    margin-left: 1rem;
+    border: none;
+    background-color: #8ab4f8;
+    color: #1a1a1a;
+    font-weight: bold;
+    border-radius: 24px; /* More rounded */
+    padding: 12px 24px;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+.chat-input-form button:hover {
+    background-color: #a6c7ff;
+}
+
+/* Counselors Page */
+.counselor-container {
+    padding: 2rem;
+}
+.counselor-container h2 {
+    color: #e0e0e0;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+.counselor-grid {
+    background-color: transparent; /* Grid container itself is transparent */
+    box-shadow: none; /* No shadow on the grid container */
+    padding: 0; /* No padding on the grid container */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+.counselor-card {
+    background-color: #1a1a1a; /* Dark card background */
+    border: 1px solid #333; /* Subtle border */
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4); /* Darker shadow for depth */
+    color: #e0e0e0;
+}
+.counselor-card h3 { color: #8ab4f8; margin-top: 0; }
+.counselor-card h4 { color: #9aa0a6; font-weight: normal; margin-bottom: 0.8rem; }
+.counselor-card p {
+    font-size: 0.9rem;
+    color: #c0c0c0;
+    margin-bottom: 1.2rem;
+}
+.contact-btn {
+    background-color: #8ab4f8;
+    color: #1a1a1a;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+.chat-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-btn {
+    background-color: #555;
+    color: #e0e0e0;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.header-btn:hover {
+    background-color: #666;
+}
+
+/* Style for the Reset Account button in the sidebar */
+.reset-btn {
+    width: 100%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    color: #e0e0e0; /* Match other nav link text */
+    font-size: 0.95rem; /* Match other nav link font size */
+}
+
+.reset-btn:hover {
+    background-color: #333; /* Match other nav link hover */
+}

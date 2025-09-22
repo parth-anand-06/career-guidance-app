@@ -1,0 +1,46 @@
+-- Create the database
+CREATE DATABASE IF NOT EXISTS career_guidance_db;
+USE career_guidance_db;
+
+-- Create the users table
+CREATE TABLE IF NOT EXISTS users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    full_name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password_hash VARCHAR(255) NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Create the quiz_responses table
+CREATE TABLE IF NOT EXISTS quiz_responses (
+    response_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    quiz_results_json TEXT,
+    completed_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- Create the chat_history table
+CREATE TABLE IF NOT EXISTS chat_history (
+    message_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    sender ENUM('user', 'bot') NOT NULL,
+    message_text TEXT NOT NULL,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- Create the counselors table
+CREATE TABLE IF NOT EXISTS counselors (
+    counselor_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    specialization VARCHAR(100),
+    contact_info VARCHAR(100),
+    bio TEXT
+);
+
+-- Insert some sample data for counselors
+INSERT INTO counselors (name, specialization, contact_info, bio) VALUES
+('Dr. Anjali Sharma', 'Engineering & Technology', 'anjali.s@example.com', 'With over 15 years of experience, Dr. Sharma specializes in guiding students towards careers in tech and engineering.'),
+('Mr. Rohan Verma', 'Commerce & Finance', 'rohan.v@example.com', 'A former Chartered Accountant, Mr. Verma provides expert advice on careers in finance, accounting, and business management.'),
+('Ms. Priya Das', 'Arts & Humanities', 'priya.d@example.com', 'Ms. Das helps students explore diverse career paths in media, design, public policy, and the creative arts.');
